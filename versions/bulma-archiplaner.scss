@@ -1,0 +1,13 @@
+@charset "utf-8";
+/**
+ * Archiplner configuration, run with:
+ * npm run version-archiplaner
+ * outputs to: css/versions/bulma-archiplaner.css
+ */
+
+/*! bulma.io v1.0.4 | MIT License | github.com/jgthms/bulma */
+@use "../sass" with (
+  $cssvars-prefix: 'a-',
+  $light-theme-no-palette: ("white", "black", "light", "dark", "text", "primary", "link", "info", "success", "warning", "danger"),
+  $themes: "light",
+);
