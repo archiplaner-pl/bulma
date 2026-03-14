@@ -4,33 +4,53 @@
 @use "../utilities/initial-variables" as iv;
 @use "../utilities/css-variables" as cv;
 
+$themes: "light dark" !default;
+
+@forward "light" show $light-theme-no-palette;
 @use "light";
 @use "dark";
 @use "setup";
 
-#{iv.$variables-host} {
-  @include light.light-theme;
-  @include setup.setup-theme;
-}
+@if $themes=="light dark" {
+  #{iv.$variables-host} {
+    @include light.light-theme;
+    @include setup.setup-theme;
+  }
 
-// prefers-color-scheme: light
-@include cv.system-theme($name: "light") {
-  @include light.light-theme;
-}
+  // prefers-color-scheme: light
+  @include cv.system-theme($name: "light") {
+    @include light.light-theme;
+  }
 
-// prefers-color-scheme: dark
-@include cv.system-theme($name: "dark") {
-  @include dark.dark-theme;
-}
+  // prefers-color-scheme: dark
+  @include cv.system-theme($name: "dark") {
+    @include dark.dark-theme;
+  }
 
-// :root, [data-theme=light], .theme-light
-@include cv.bulma-theme($name: "light") {
-  @include light.light-theme;
-  @include setup.setup-theme;
-}
+  // :root, [data-theme=light], .theme-light
+  @include cv.bulma-theme($name: "light") {
+    @include light.light-theme;
+    @include setup.setup-theme;
+  }
 
-// [data-theme=dark], .theme-dark
-@include cv.bulma-theme($name: "dark") {
-  @include dark.dark-theme;
-  @include setup.setup-theme;
+  // [data-theme=dark], .theme-dark
+  @include cv.bulma-theme($name: "dark") {
+    @include dark.dark-theme;
+    @include setup.setup-theme;
+  }
+}
+@else if($themes=="light") {
+  #{iv.$variables-host} {
+    @include light.light-theme;
+    @include setup.setup-theme;
+  }
+}
+@else if($themes=="dark") {
+  #{iv.$variables-host} {
+    @include dark.dark-theme;
+    @include setup.setup-theme;
+  }
+}
+@else {
+  @warn "Invalid value for $themes: #{$themes}. Expected 'light', 'dark', or 'light dark'.";
 }
