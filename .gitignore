@@ -22,3 +22,4 @@ dev
 dist
 node_modules
 test/output/
+/css/
