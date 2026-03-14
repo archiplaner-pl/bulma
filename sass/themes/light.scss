@@ -13,6 +13,9 @@ $scheme-main-l: 100%;
 // The main scheme color, used to make calculations
 $scheme-main: hsl(iv.$scheme-h, iv.$scheme-s, $scheme-main-l);
 
+// Colors that use a basic palette instead of a full color palette
+$light-theme-no-palette: ("white", "black", "light", "dark") !default;
+
 @mixin light-theme {
   @include cv.register-vars(
     (
@@ -96,7 +99,6 @@ $scheme-main: hsl(iv.$scheme-h, iv.$scheme-s, $scheme-main-l);
   );
 
   // Colors
-  $no-palette: ("white", "black", "light", "dark");
 
   @each $name, $color in dv.$colors {
     $base: $color;
@@ -116,7 +118,7 @@ $scheme-main: hsl(iv.$scheme-h, iv.$scheme-s, $scheme-main-l);
       }
     }
 
-    @if list.index($no-palette, $name) {
+    @if list.index($light-theme-no-palette, $name) {
       @include cv.generate-basic-palette($name, $base, $invert);
     } @else {
       @include cv.generate-color-palette(
