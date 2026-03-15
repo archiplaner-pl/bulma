@@ -10,4 +10,6 @@
   $cssvars-prefix: 'a-',
   $light-theme-no-palette: ("white", "black", "light", "dark", "text", "primary", "link", "info", "success", "warning", "danger"),
   $themes: "light",
+  $export-palette: false,
+  $digits: (),
 );

@@ -24,7 +24,9 @@ $digits: (
   "90",
   "95",
   "100"
-);
+) !default;
+
+$export-palette: true !default;
 
 .#{iv.$class-prefix}#{iv.$helpers-has-prefix}background {
   background-color: cv.getVar("background");
@@ -304,15 +306,17 @@ $digits: (
   }
 
   // Palettes
-  .#{iv.$class-prefix}#{iv.$helpers-prefix}palette-#{$name} {
-    --h: #{cv.getVar($name, "", "-h")};
-    --s: #{cv.getVar($name, "", "-s")};
-    --l: #{cv.getVar($name, "", "-l")};
-    --color: hsl(var(--h), var(--s), var(--l));
+  @if $export-palette {
+    .#{iv.$class-prefix}#{iv.$helpers-prefix}palette-#{$name} {
+      --h: #{cv.getVar($name, "", "-h")};
+      --s: #{cv.getVar($name, "", "-s")};
+      --l: #{cv.getVar($name, "", "-l")};
+      --color: hsl(var(--h), var(--s), var(--l));
 
-    @each $digit in $digits {
-      --#{$digit}-l: #{cv.getVar($name, "", "-#{$digit}-l")};
-      --color-#{$digit}: hsl(var(--h), var(--s), var(--#{$digit}-l));
+      @each $digit in $digits {
+        --#{$digit}-l: #{cv.getVar($name, "", "-#{$digit}-l")};
+        --color-#{$digit}: hsl(var(--h), var(--s), var(--#{$digit}-l));
+      }
     }
   }
 }
